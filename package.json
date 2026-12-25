@@ -1,0 +1,31 @@
+{
+  "name": "allyhub-windows",
+  "version": "2.0.0",
+  "description": "AllyHub — tutte le tue IA in un unico programma Windows: Muse, ChatGPT, Gemini, Grok e le altre, con account multipli e pannelli affiancati.",
+  "main": "main.js",
+  "author": "Mardok (Marco Gessa)",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.mardok.allyhub",
+    "productName": "AllyHub",
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json"
+    ]
+  }
+}

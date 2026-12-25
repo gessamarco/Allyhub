@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>AllyHub v2</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="notte">
+  <aside id="sidebar">
+    <div class="brand">AllyHub <span class="vtag">v2</span></div>
+    <div class="brandsub">Tutte le tue IA, un solo programma</div>
+    <div class="sect">Servizi</div>
+    <div id="services"></div>
+    <div class="sect">Pannelli</div>
+    <div class="row">
+      <button class="chip" data-layout="1">1</button>
+      <button class="chip on" data-layout="2">2</button>
+      <button class="chip" data-layout="4">4</button>
+    </div>
+    <div class="sect">Tema</div>
+    <div class="row">
+      <button class="chip tchip on" data-t="notte">Notte</button>
+      <button class="chip tchip" data-t="luce">Luce</button>
+      <button class="chip tchip" data-t="crepuscolo">Crepuscolo</button>
+    </div>
+    <div class="sect">Centro di comando</div>
+    <label class="lbl">Modalità autonomia</label>
+    <select id="mode">
+      <option value="manuale">Manuale — un passo alla volta, clicco io</option>
+      <option value="assistita" selected>Assistita — avanza da sola, i comandi PC chiedono conferma</option>
+      <option value="autonoma">Autonoma — avanza da sola, limiti di sicurezza sempre attivi</option>
+    </select>
+    <label class="lbl">Messaggio a tutte le IA aperte</label>
+    <textarea id="bcast" placeholder="Scrivi qui: verrà inserito nelle caselle chat di tutti i pannelli aperti"></textarea>
+    <button id="bsend" class="gold">Inserisci in tutti i pannelli</button>
+    <div class="hint">Prima clicca dentro la casella chat di ogni pannello: l'inserimento scrive dove c'è il cursore. L'invio (tasto Invio) lo dai tu.</div>
+    <div class="sect">Coda lavori</div>
+    <input id="tname" placeholder="Nome del lavoro">
+    <textarea id="tsteps" placeholder="Un passo per riga:&#10;apri:chatgpt&#10;prompt:Scrivi un titolo per...&#10;cmd:dir&#10;attendi:3"></textarea>
+    <button id="tadd" class="gold">+ Aggiungi lavoro alla coda</button>
+    <div id="queue"></div>
+    <div class="row">
+      <button id="runq" class="gold">▶ Avvia coda</button>
+      <button id="stopq">■ STOP</button>
+    </div>
+    <div class="sect">Registro</div>
+    <div id="log"></div>
+    <div class="sect">Libreria prompt</div>
+    <div id="prompts"></div>
+    <div class="addp">
+      <input id="pname" placeholder="Nome prompt">
+      <textarea id="ptext" placeholder="Testo del prompt"></textarea>
+      <button id="padd">+ Salva prompt</button>
+    </div>
+    <div class="foot">Ogni account ha la sua sessione separata: accedi tu con le tue credenziali, il programma non le vede e non le salva. I comandi PC passano da una lista bianca: niente cancellazioni, formattazioni o spegnimenti, in nessuna modalità.</div>
+  </aside>
+  <main id="panels"></main>
+  <div id="toast"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
